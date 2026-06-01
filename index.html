@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salem Logistics — Global Trade, Simplified</title>
+  <meta name="description" content="Salem Logistics bridges Egyptian buyers with local and international suppliers. Premium procurement and logistics solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E2C47A;
+      --gold-dim: #7a6130;
+      --ink: #0D0E10;
+      --ink-2: #13161A;
+      --ink-3: #1C2027;
+      --surface: #1F2329;
+      --text: #E8E2D6;
+      --text-muted: #8C8679;
+      --border: rgba(201,168,76,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: linear-gradient(to bottom, rgba(13,14,16,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+      border-bottom: 1px solid rgba(201,168,76,0.06);
+      transition: background 0.4s;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center;
+      transform: rotate(45deg);
+      transition: transform 0.5s ease;
+    }
+    .nav-logo:hover .nav-logo-mark { transform: rotate(135deg); }
+
+    .nav-logo-mark span {
+      display: block; width: 12px; height: 12px;
+      background: var(--gold);
+      transform: rotate(-45deg);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 0.5rem 1.4rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s !important;
+      text-decoration: none;
+    }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--ink) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 5vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+        linear-gradient(160deg, #0D0E10 0%, #13161A 50%, #0D0E10 100%);
+      z-index: 0;
+    }
+
+    /* Grid lines */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow-line {
+      width: 48px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.9;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 2rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold-light);
+      transform: translateX(-101%);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .btn-secondary:hover { color: var(--gold-light); }
+    .btn-secondary svg { transition: transform 0.3s; }
+    .btn-secondary:hover svg { transform: translateX(4px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--ink-3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 5vw;
+      display: flex; justify-content: center;
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .stat-item {
+      padding: 1rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { position: relative; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 5vw;
+    }
+
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow-line {
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-eyebrow-text {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .section-body {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 2;
+      max-width: 540px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--ink-2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 420px;
+    }
+
+    .about-diamond {
+      position: absolute;
+      border: 1px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    .about-diamond-1 {
+      width: 280px; height: 280px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border-color: rgba(201,168,76,0.25);
+      animation: rotateSlow 20s linear infinite;
+    }
+
+    .about-diamond-2 {
+      width: 200px; height: 200px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border-color: rgba(201,168,76,0.15);
+      animation: rotateSlow 15s linear infinite reverse;
+    }
+
+    .about-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .about-center-icon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .about-center-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .about-tags {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .about-tag {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .about-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--ink); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 5rem;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--ink);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+
+    .service-card:hover { background: var(--ink-3); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 2rem;
+      transition: color 0.4s;
+    }
+    .service-card:hover .service-number { color: rgba(201,168,76,0.25); }
+
+    .service-icon {
+      width: 42px; height: 42px;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    #process { background: var(--ink-2); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 5rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2rem; left: calc(12.5%);
+      right: calc(12.5%);
+      height: 1px;
+      background: linear-gradient(to right,
+        transparent 0%,
+        var(--gold-dim) 10%,
+        var(--gold-dim) 90%,
+        transparent 100%
+      );
+      z-index: 0;
+    }
+
+    .step {
+      padding: 0 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-dot {
+      width: 4rem; height: 4rem;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      display: grid; place-items: center;
+      background: var(--ink-2);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      transition: background 0.3s, color 0.3s;
+    }
+    .step:hover .step-dot {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ─── WHY US ─── */
+    #why { background: var(--ink); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .why-item {
+      display: flex; gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.3s;
+    }
+    .why-item:hover { padding-left: 0.5rem; }
+    .why-item:first-child { border-top: 1px solid var(--border); }
+
+    .why-item-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      margin-top: 0.35rem;
+      transition: background 0.3s;
+    }
+    .why-item:hover .why-item-dot { background: var(--gold); }
+
+    .why-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .why-item-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-quote-card {
+      background: var(--ink-3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .why-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    .why-quote-sig {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .why-decoration {
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 80px; height: 80px;
+      border: 1px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: var(--ink-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8rem 5vw;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .cta-title em { font-style: italic; color: var(--gold-light); }
+
+    .cta-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 3.5rem;
+      line-height: 1.9;
+    }
+
+    .cta-buttons {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .btn-whatsapp::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold-light);
+      transform: translateX(-101%);
+      transition: transform 0.4s ease;
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+    .btn-whatsapp:hover::before { transform: translateX(0); }
+    .btn-whatsapp span, .btn-whatsapp svg { position: relative; z-index: 1; }
+
+    .btn-email {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 1rem 2.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .btn-email:hover {
+      background: var(--gold);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+      padding: 4rem 5vw 2.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand { max-width: 320px; }
+
+    .footer-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-logo-mark {
+      width: 30px; height: 30px;
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center;
+      transform: rotate(45deg);
+    }
+
+    .footer-logo-mark span {
+      display: block; width: 10px; height: 10px;
+      background: var(--gold);
+      transform: rotate(-45deg);
+    }
+
+    .footer-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-contact-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-contact-item svg { color: var(--gold); flex-shrink: 0; }
+
+    .footer-contact-item a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .footer-contact-item a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-line {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    .footer-line span { color: var(--gold); }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--ink);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold-light); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.4rem; right: 5vw;
+      background: none; border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: translate(-50%, -50%) rotate(45deg); }
+      to   { transform: translate(-50%, -50%) rotate(405deg); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid,
+      .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .about-visual { height: 260px; }
+
+      .services-grid,
+      .process-steps { grid-template-columns: 1fr; }
+
+      .process-steps::before { display: none; }
+
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMobile()">✕</button>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#why" onclick="closeMobile()">Why Us</a>
+    <a href="#cta" onclick="closeMobile()" style="color:var(--gold)">Contact Us</a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-mark"><span></span></div>
+      <span class="nav-brand">Salem Logistics</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#cta" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Egypt &amp; Beyond</span>
+      </div>
+      <h1 class="hero-headline">
+        Global Trade,<br><em>Masterfully</em><br>Brokered.
+      </h1>
+      <p class="hero-sub">
+        Salem Logistics bridges Egyptian buyers with premier local and international suppliers — delivering seamless sourcing, procurement, and commercial partnerships at the highest level.
+      </p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">
+          <span>Get In Touch</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#services" class="btn-secondary">
+          Explore Our Services
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">12+</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Successful Deals Closed</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Commitment to Clients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <div class="section-eyebrow reveal">
+            <div class="section-eyebrow-line"></div>
+            <span class="section-eyebrow-text">Who We Are</span>
+          </div>
+          <h2 class="section-title reveal">The Bridge Between <em>Markets</em></h2>
+          <p class="section-body reveal">
+            Salem Logistics is a premier trade intermediary operating at the heart of Egypt's commercial ecosystem. We connect Egyptian buyers — from importers and retailers to large-scale enterprises — with trusted suppliers both locally and across international markets.
+          </p>
+          <p class="section-body reveal" style="margin-top:1.2rem;">
+            Our team brings deep market knowledge, established relationships, and a relentless drive to deliver results that exceed expectations. Every deal we facilitate is built on trust, precision, and an unwavering standard of excellence.
+          </p>
+          <div class="about-tags reveal">
+            <div class="about-tag">Egypt</div>
+            <div class="about-tag">Europe</div>
+            <div class="about-tag">Asia</div>
+            <div class="about-tag">GCC</div>
+            <div class="about-tag">Americas</div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-diamond-1 about-diamond"></div>
+          <div class="about-diamond-2 about-diamond"></div>
+          <div class="about-center">
+            <div class="about-center-icon">S</div>
+            <div class="about-center-label">Salem Logistics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">What We Do</span>
+      </div>
+      <h2 class="section-title reveal">Our <em>Core</em> Services</h2>
+      <p class="section-body reveal">
+        From sourcing to contract, Salem Logistics manages every dimension of the commercial relationship — so you can focus on growing your business.
+      </p>
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-number">01</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <h3 class="service-title">International Sourcing</h3>
+          <p class="service-desc">We identify and vet suppliers across global markets — Europe, Asia, and beyond — matching your specifications, quality standards, and budget requirements with precision.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-number">02</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <h3 class="service-title">Local Supplier Network</h3>
+          <p class="service-desc">Leverage our extensive relationships with Egypt's finest manufacturers and distributors. We connect you with proven local partners to fulfill your procurement needs efficiently.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-number">03</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <h3 class="service-title">Trade Mediation</h3>
+          <p class="service-desc">Acting as your trusted representative, we negotiate terms, manage communications, and ensure alignment between all parties — delivering transparency and peace of mind at every stage.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-number">04</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h3 class="service-title">Procurement Consulting</h3>
+          <p class="service-desc">We analyze your supply chain needs and develop bespoke procurement strategies that minimize cost, reduce risk, and maximize value across every transaction you undertake.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-number">05</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <h3 class="service-title">Market Intelligence</h3>
+          <p class="service-desc">Gain a competitive edge with our market research and intelligence services. We provide real-time pricing, supplier benchmarking, and industry insights tailored to your sector.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-number">06</div>
+          <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <h3 class="service-title">Contract &amp; Documentation</h3>
+          <p class="service-desc">We handle commercial documentation, contract preparation, and compliance review — ensuring every agreement is watertight and every shipment is backed by proper paperwork.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">How It Works</span>
+      </div>
+      <h2 class="section-title reveal">A Seamless <em>Four-Step</em> Journey</h2>
+      <p class="section-body reveal">From your first inquiry to a completed deal, our process is designed to be clear, efficient, and entirely in your interest.</p>
+
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-dot">1</div>
+          <h3 class="step-title">Consultation</h3>
+          <p class="step-desc">You share your requirements. We listen closely and define the scope, target markets, and success criteria together.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-dot">2</div>
+          <h3 class="step-title">Sourcing</h3>
+          <p class="step-desc">We activate our network — local and international — to identify qualified suppliers that match your exact needs.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-dot">3</div>
+          <h3 class="step-title">Negotiation</h3>
+          <p class="step-desc">We negotiate pricing, terms, and logistics on your behalf, securing the most favorable deal available in the market.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-dot">4</div>
+          <h3 class="step-title">Delivery</h3>
+          <p class="step-desc">We oversee fulfilment, coordinate documentation, and ensure smooth delivery — closing the deal with full accountability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div>
+          <div class="section-eyebrow reveal">
+            <div class="section-eyebrow-line"></div>
+            <span class="section-eyebrow-text">Why Salem</span>
+          </div>
+          <h2 class="section-title reveal">Built on <em>Trust.</em><br>Driven by Results.</h2>
+          <ul class="why-list">
+            <li class="why-item reveal">
+              <div class="why-item-dot"></div>
+              <div>
+                <div class="why-item-title">Deep Market Expertise</div>
+                <p class="why-item-desc">Decades of combined experience across Egyptian and international trade landscapes — we know the markets, the players, and the pitfalls.</p>
+              </div>
+            </li>
+            <li class="why-item reveal">
+              <div class="why-item-dot"></div>
+              <div>
+                <div class="why-item-title">Vetted Supplier Network</div>
+                <p class="why-item-desc">Every supplier in our network is rigorously assessed for quality, reliability, and financial stability before we ever make an introduction.</p>
+              </div>
+            </li>
+            <li class="why-item reveal">
+              <div class="why-item-dot"></div>
+              <div>
+                <div class="why-item-title">End-to-End Accountability</div>
+                <p class="why-item-desc">We don't disappear after the handshake. We remain your partner throughout, managing the full lifecycle of every commercial engagement.</p>
+              </div>
+            </li>
+            <li class="why-item reveal">
+              <div class="why-item-dot"></div>
+              <div>
+                <div class="why-item-title">Discreet &amp; Professional</div>
+                <p class="why-item-desc">Your business interests are treated with the highest confidentiality. We operate with the discretion that high-value commercial relationships demand.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="why-visual reveal">
+          <div class="why-quote-card">
+            <div class="why-decoration"></div>
+            <p class="why-quote-text">"The most valuable asset in international trade is not a product or a price — it is a partner you can trust unconditionally."</p>
+            <div class="why-quote-sig">— Salem Logistics Philosophy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center;">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Get In Touch</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="cta-title reveal">Ready to <em>Connect</em><br>With the World?</h2>
+      <p class="cta-sub reveal">
+        Whether you're looking to source internationally or tap into Egypt's supplier ecosystem,<br>
+        Salem Logistics is your gateway. Reach out and let's explore what we can achieve together.
+      </p>
+      <div class="cta-buttons reveal">
+        <a href="https://wa.me/201501255150" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span>WhatsApp Us</span>
+        </a>
+        <a href="mailto:salems72@gmail.com" class="btn-email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-mark"><span></span></div>
+          <span class="footer-logo-name">Salem Logistics</span>
+        </div>
+        <p class="footer-tagline">
+          Bridging Egyptian buyers with the world's finest suppliers. Premium trade mediation, built on integrity and expertise.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#why">Why Salem</a></li>
+          <li><a href="#cta">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <a href="https://wa.me/201501255150" target="_blank">+20 150 125 5150</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:salems72@gmail.com">salems72@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <a href="#">Cairo, Egypt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Salem Logistics. All rights reserved.</div>
+      <div class="footer-line">
+        Connecting Egypt to the World <span>◆</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Mobile menu
+    function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // Sticky nav background
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(13,14,16,0.97)';
+        nav.style.backdropFilter = 'blur(12px)';
+      } else {
+        nav.style.background = '';
+        nav.style.backdropFilter = 'blur(2px)';
+      }
+    });
+  </script>
+</body>
+</html>
